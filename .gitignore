@@ -1,0 +1,40 @@
+# Private planning documents - never commit
+.spec/
+CONTRACT.md
+
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+*.egg-info/
+dist/
+build/
+.coverage
+htmlcov/
+
+# GPU / CUDA / profiler binaries & compilation caches
+*.ncu-rep
+*.nsys-rep
+*.cubin
+*.ptx
+*.fatbin
+*.o
+*.so
+*.pyd
+*.dll
+*.exe
+.triton/
+.helion/
+.torch_inductor/
+torch_extensions/
+
+# Weights & local logs
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.log
