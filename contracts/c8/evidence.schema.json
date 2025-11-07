@@ -1,0 +1,105 @@
+{
+  "$defs": {
+    "EvidenceRow": {
+      "description": "Single row in Contract C8 evidence.json.",
+      "properties": {
+        "ci_high": {
+          "anyOf": [
+            { "type": "number" },
+            { "type": "null" }
+          ],
+          "default": null,
+          "title": "Ci High"
+        },
+        "ci_low": {
+          "anyOf": [
+            { "type": "number" },
+            { "type": "null" }
+          ],
+          "default": null,
+          "title": "Ci Low"
+        },
+        "claim": { "minLength": 1, "title": "Claim", "type": "string" },
+        "command": { "minLength": 1, "title": "Command", "type": "string" },
+        "commit": { "minLength": 1, "title": "Commit", "type": "string" },
+        "date": { "minLength": 1, "title": "Date", "type": "string" },
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9\\-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": ["comparison", "calibration", "power", "count", "latency", "cost", "other"],
+          "title": "Kind",
+          "type": "string"
+        },
+        "level": {
+          "enum": ["V1", "V2", "V3", "v0"],
+          "title": "Level",
+          "type": "string"
+        },
+        "method": { "minLength": 1, "title": "Method", "type": "string" },
+        "metric": { "minLength": 1, "title": "Metric", "type": "string" },
+        "model_or_hardware": { "minLength": 1, "title": "Model Or Hardware", "type": "string" },
+        "n": { "minimum": 0, "title": "N", "type": "integer" },
+        "repro_cost_inr": { "minimum": 0.0, "title": "Repro Cost Inr", "type": "number" },
+        "repro_minutes": { "minimum": 0.0, "title": "Repro Minutes", "type": "number" },
+        "results_path": { "minLength": 1, "title": "Results Path", "type": "string" },
+        "value": { "minLength": 1, "title": "Value", "type": "string" }
+      },
+      "required": [
+        "id",
+        "claim",
+        "kind",
+        "metric",
+        "value",
+        "n",
+        "method",
+        "level",
+        "command",
+        "repro_minutes",
+        "repro_cost_inr",
+        "date",
+        "commit",
+        "model_or_hardware",
+        "results_path"
+      ],
+      "title": "EvidenceRow",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Root envelope for Contract C8 evidence.json.",
+  "properties": {
+    "ci_run_url": {
+      "anyOf": [
+        { "type": "string" },
+        { "type": "null" }
+      ],
+      "default": null,
+      "title": "Ci Run Url"
+    },
+    "commit_sha": { "minLength": 1, "title": "Commit Sha", "type": "string" },
+    "generated_at": { "format": "date-time", "title": "Generated At", "type": "string" },
+    "project": { "default": "fusebox", "title": "Project", "type": "string" },
+    "repository": {
+      "default": "https://github.com/bhaskarjha-dev/fusebox",
+      "title": "Repository",
+      "type": "string"
+    },
+    "rows": {
+      "items": { "$ref": "#/$defs/EvidenceRow" },
+      "title": "Rows",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": ["generated_at", "commit_sha", "rows"],
+  "title": "EvidenceReport",
+  "type": "object"
+}

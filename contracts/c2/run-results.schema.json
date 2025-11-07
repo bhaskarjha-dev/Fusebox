@@ -1,0 +1,114 @@
+{
+  "$defs": {
+    "ComparisonResult": {
+      "description": "Paired statistical comparison against baseline implementation.",
+      "properties": {
+        "base_commit": { "minLength": 1, "type": "string" },
+        "base_value": { "type": "number" },
+        "cohens_dz": {
+          "anyOf": [{ "type": "number" }, { "type": "null" }],
+          "default": null
+        },
+        "decision": { "enum": ["pass", "block", "warn", "incomparable"], "type": "string" },
+        "delta": { "type": "number" },
+        "effect_size_points": { "type": "number" },
+        "head_value": { "type": "number" },
+        "holm_alpha": { "maximum": 1.0, "minimum": 0.0, "type": "number" },
+        "mde_80": { "minimum": 0.0, "type": "number" },
+        "metric": { "minLength": 1, "type": "string" },
+        "p_value": { "maximum": 1.0, "minimum": 0.0, "type": "number" },
+        "paired_ci_high": { "type": "number" },
+        "paired_ci_low": { "type": "number" },
+        "reason": { "type": "string" },
+        "test_name": { "minLength": 1, "type": "string" }
+      },
+      "required": [
+        "base_commit",
+        "metric",
+        "base_value",
+        "head_value",
+        "delta",
+        "paired_ci_low",
+        "paired_ci_high",
+        "effect_size_points",
+        "test_name",
+        "p_value",
+        "holm_alpha",
+        "mde_80",
+        "decision",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "MetricResult": {
+      "description": "Summary statistic for a single evaluated metric.",
+      "properties": {
+        "ci_high": { "type": "number" },
+        "ci_low": { "type": "number" },
+        "ci_method": { "minLength": 1, "type": "string" },
+        "epochs": { "default": 1, "minimum": 1, "type": "integer" },
+        "is_judged": { "default": false, "type": "boolean" },
+        "n": { "minimum": 1, "type": "integer" },
+        "name": { "minLength": 1, "type": "string" },
+        "resamples": { "minimum": 0, "type": "integer" },
+        "role": { "enum": ["gated", "warn", "invariant", "budget"], "type": "string" },
+        "seeds": { "items": { "type": "integer" }, "type": "array" },
+        "value": { "type": "number" }
+      },
+      "required": ["name", "role", "value", "ci_low", "ci_high", "ci_method", "resamples", "n"],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Canonical results.json envelope for Fusebox kernel and roofline runs.",
+  "properties": {
+    "commit_sha": { "minLength": 1, "type": "string" },
+    "comparisons": { "items": { "$ref": "#/$defs/ComparisonResult" }, "type": "array" },
+    "compute": {
+      "anyOf": [{ "additionalProperties": true, "type": "object" }, { "type": "null" }],
+      "default": null
+    },
+    "dataset_sha256": { "pattern": "^[0-9a-f]{64}$", "type": "string" },
+    "dataset_version": { "minLength": 1, "type": "string" },
+    "derived_from": {
+      "anyOf": [
+        { "items": { "additionalProperties": { "type": "string" }, "type": "object" }, "type": "array" },
+        { "type": "null" }
+      ],
+      "default": null
+    },
+    "environment": {
+      "anyOf": [{ "additionalProperties": true, "type": "object" }, { "type": "null" }],
+      "default": null
+    },
+    "holdout_version": { "minLength": 1, "type": "string" },
+    "inspect_version": { "minLength": 1, "type": "string" },
+    "metrics": { "items": { "$ref": "#/$defs/MetricResult" }, "type": "array" },
+    "model_aliases": { "additionalProperties": { "type": "string" }, "type": "object" },
+    "price_table_date": { "anyOf": [{ "type": "string" }, { "type": "null" }], "default": null },
+    "run_config": {
+      "anyOf": [{ "additionalProperties": true, "type": "object" }, { "type": "null" }],
+      "default": null
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "type": "string"
+    },
+    "suite": { "minLength": 1, "type": "string" },
+    "suite_kind": { "enum": ["offline", "online", "agent"], "type": "string" },
+    "timestamp": { "format": "date-time", "type": "string" }
+  },
+  "required": [
+    "suite",
+    "suite_kind",
+    "dataset_version",
+    "dataset_sha256",
+    "commit_sha",
+    "timestamp",
+    "inspect_version",
+    "holdout_version",
+    "metrics"
+  ],
+  "type": "object"
+}
