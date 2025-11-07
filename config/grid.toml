@@ -1,0 +1,75 @@
+schema_version = "1.0.0"
+
+[stage1_microbenchmarks]
+# Standalone Stage 1 microbenchmark shapes covering matmul, softmax, and layernorm/rmsnorm
+matmul_shapes = [
+    { id = "M01", m = 512, n = 768, k = 768, tag = "prefill_proj" },
+    { id = "M02", m = 1024, n = 2048, k = 768, tag = "prefill_mlp_up" },
+    { id = "M03", m = 2048, n = 768, k = 2048, tag = "prefill_mlp_down" },
+    { id = "M04", m = 1, n = 768, k = 768, tag = "decode_proj" },
+    { id = "M05", m = 384, n = 3072, k = 768, tag = "odd_batch_mlp" },
+]
+
+softmax_shapes = [
+    { id = "S01", rows = 1, cols = 1, kind = "scalar" },
+    { id = "S02", rows = 7, cols = 13, kind = "odd_tiny" },
+    { id = "S03", rows = 128, cols = 257, kind = "non_pow2_tail" },
+    { id = "S04", rows = 512, cols = 1024, kind = "single_tile" },
+    { id = "S05", rows = 2048, cols = 512, kind = "attention_row_512" },
+    { id = "S06", rows = 1024, cols = 4099, kind = "multi_tile_odd" },
+    { id = "S07", rows = 256, cols = 32768, kind = "vocab_softmax" },
+    { id = "S08", rows = 64, cols = 128, kind = "extreme_scale" },
+    { id = "S09", rows = 64, cols = 128, kind = "causal_all_neg_inf" },
+    { id = "S10", rows = 128, cols = 513, kind = "non_contiguous_strided" },
+]
+
+layernorm_shapes = [
+    { id = "L01", rows = 64, cols = 768, tag = "nanochat_small" },
+    { id = "L02", rows = 512, cols = 768, tag = "nanochat_prefill" },
+    { id = "L03", rows = 2048, cols = 768, tag = "nanochat_long" },
+    { id = "L04", rows = 512, cols = 1024, tag = "qwen3_06b_prefill" },
+    { id = "L05", rows = 129, cols = 769, tag = "odd_rows_odd_cols" },
+    { id = "L06", rows = 1, cols = 768, tag = "decode_single_token" },
+]
+
+[scratchlm_fixture]
+# Standalone model architecture matching ScratchLM (nanochat 12L + Qwen3-0.6B reference)
+name = "scratchlm-nanochat-12l"
+n_layers = 12
+d_model = 768
+n_heads = 6
+n_kv_heads = 6
+head_dim = 128
+mlp_dim = 2048
+vocab_size = 32768
+max_seq_len = 2048
+norm_eps = 1e-6
+
+[hotspot]
+locked = true
+operator = "rmsnorm"
+shapes = [
+    { id = "N01", rows = 1, cols = 768, tag = "decode_b1_t1" },
+    { id = "N02", rows = 4, cols = 768, tag = "decode_b4_t1" },
+    { id = "N03", rows = 8, cols = 768, tag = "decode_b8_t1" },
+    { id = "N04", rows = 16, cols = 768, tag = "decode_b16_t1" },
+    { id = "N05", rows = 32, cols = 768, tag = "prefill_b1_t32" },
+    { id = "N06", rows = 64, cols = 768, tag = "prefill_b1_t64" },
+    { id = "N07", rows = 128, cols = 768, tag = "prefill_b1_t128" },
+    { id = "N08", rows = 256, cols = 768, tag = "prefill_b1_t256" },
+    { id = "N09", rows = 512, cols = 768, tag = "prefill_b1_t512" },
+    { id = "N10", rows = 1024, cols = 768, tag = "prefill_b1_t1024" },
+    { id = "N11", rows = 2048, cols = 768, tag = "prefill_b1_t2048" },
+    { id = "N12", rows = 4096, cols = 768, tag = "prefill_b2_t2048" },
+    { id = "N13", rows = 128, cols = 1024, tag = "qwen3_06b_t128" },
+    { id = "N14", rows = 512, cols = 1024, tag = "qwen3_06b_t512" },
+    { id = "N15", rows = 1024, cols = 1024, tag = "qwen3_06b_t1024" },
+    { id = "N16", rows = 33, cols = 769, tag = "odd_rows_odd_cols" },
+    { id = "N17", rows = 127, cols = 1025, tag = "odd_qwen_tail" },
+    { id = "N18", rows = 257, cols = 768, tag = "non_pow2_seq_sliced" },
+    { id = "N19", rows = 64, cols = 768, tag = "zero_row_guard" },
+    { id = "N20", rows = 64, cols = 768, tag = "extreme_magnitude" },
+    { id = "N21", rows = 192, cols = 768, tag = "non_contiguous_view" },
+    { id = "N22", rows = 1536, cols = 768, tag = "prefill_b3_t512" },
+    { id = "N23", rows = 32768, cols = 768, tag = "prefill_exceeds_48mb_l2" },
+]

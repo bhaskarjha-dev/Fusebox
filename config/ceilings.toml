@@ -1,0 +1,26 @@
+schema_version = "1.0.0"
+as_of_date = "2026-11-29"
+
+[gpu]
+name = "NVIDIA RTX 3500 Ada Generation Laptop GPU"
+architecture = "Ada Lovelace"
+compute_capability = "8.9"
+vram_gb = 12
+l2_cache_mb = 48.0
+sm_count = 40
+
+[datasheet]
+dram_bw_gb_s = 384.0
+fp32_tflops = 23.0
+fp16_tensor_tflops = 92.0
+bf16_tensor_tflops = 92.0
+note = "Laptop GPU boost clocks and TGP vary thermally; empirical ceilings supersede datasheet numbers for roofline ridge points."
+
+[empirical]
+status = "measured"
+dram_bw_gb_s = 294.38
+fp32_ieee_tflops = 14.77
+tf32_tflops = 35.16
+fp16_tflops = 86.01
+bf16_tflops = 70.2
+measured_at = "2026-11-29T03:38:08Z"

@@ -1,0 +1,25 @@
+as_of_date: "2026-11-28"
+usd_to_inr: 84.5
+source_urls:
+  - https://www.nvidia.com/en-us/design-visualization/rtx-3500-ada-laptop-gpu/
+  - https://cloud.google.com/compute/gpus-pricing
+hardware:
+  rtx_3500_ada_local:
+    description: "Local workstation NVIDIA RTX 3500 Ada Generation Laptop GPU (12 GB, SM 8.9)"
+    list_price_equivalent_usd_per_hr: 0.70
+    list_price_equivalent_inr_per_hr: 59.15
+    out_of_pocket_inr_per_hr: 0.0
+    notes: "100% local execution; list_price_equivalent tracks equivalent single-L4 class cloud rate for deterministic accounting while cash spend remains zero."
+models:
+  ollama-qwen3-8b:
+    provider: local
+    input_per_1m_usd: 0.0
+    cached_per_1m_usd: 0.0
+    output_per_1m_usd: 0.0
+    notes: "Local Ollama inference (zero variable token charge)"
+  ollama-gemma4-e4b:
+    provider: local
+    input_per_1m_usd: 0.0
+    cached_per_1m_usd: 0.0
+    output_per_1m_usd: 0.0
+    notes: "Local Ollama inference (zero variable token charge)"

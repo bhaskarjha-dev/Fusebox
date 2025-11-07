@@ -1,0 +1,20 @@
+schema_version = "1.0.0"
+
+[tolerances.fp32]
+# IEEE fp32 (torch.backends.cuda.matmul.allow_tf32 = false)
+rtol = 1e-5
+atol = 1e-6
+fp64_multiplier = 2.0
+abs_floor = 1e-6
+
+[tolerances.fp16]
+rtol = 1e-2
+atol = 1e-3
+fp64_multiplier = 2.0
+abs_floor = 1e-3
+
+[tolerances.bf16]
+rtol = 2e-2
+atol = 1e-2
+fp64_multiplier = 2.0
+abs_floor = 1e-2
