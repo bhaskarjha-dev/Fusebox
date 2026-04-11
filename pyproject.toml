@@ -5,13 +5,13 @@ build-backend = "uv_build"
 [project]
 name = "fusebox"
 version = "0.1.0"
-description = "Profile-guided GPU kernel analysis comparing eager PyTorch, torch.compile, Triton, and Helion beta"
+description = "Profile-guided GPU kernel analysis comparing eager PyTorch, torch.compile, Triton, and autotuned Helion"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 authors = [{ name = "Bhaskar Jha" }]
 requires-python = ">=3.14,<3.15"
 dependencies = [
-    "helion>=0.1.0b1,<1.0.0",
+    "helion>=1.0.0,<2.0.0",
     "httpx>=0.28.0,<1.0.0",
     "jsonschema>=4.23.0,<5.0.0",
     "matplotlib>=3.10.0,<4.0.0",
