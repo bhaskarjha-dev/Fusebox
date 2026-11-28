@@ -226,12 +226,17 @@ def build_evidence_report(repo_root: Path = Path(".")) -> dict[str, Any]:
             }
         )
 
+    resolved_commit = next(
+        (str(r["commit"]) for r in rows if r.get("commit")),
+        commit_sha,
+    )
+
     return {
         "schema_version": "1.0.0",
         "project": "fusebox",
         "repository": "https://github.com/bhaskarjha-dev/fusebox",
         "generated_at": datetime.now(UTC).isoformat(),
-        "commit_sha": commit_sha,
+        "commit_sha": resolved_commit,
         "ci_run_url": os.getenv("CI_RUN_URL") or None,
         "rows": rows,
     }

@@ -380,6 +380,7 @@ def run_stage1_microbenchmarks(
             [sys.executable, "-c", snippet],
             kernel_regex=None,
             launch_count=None,
+            profile_from_start=False,
         )
         ncu_probes[op] = {
             "ok": outcome.ok,
