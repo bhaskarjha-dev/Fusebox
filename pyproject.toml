@@ -5,13 +5,13 @@ build-backend = "uv_build"
 [project]
 name = "fusebox"
 version = "0.1.0"
-description = "Profile-guided GPU kernel analysis comparing eager PyTorch, torch.compile, Triton, and autotuned Helion"
+description = "Profile-guided GPU kernel analysis comparing eager PyTorch, torch.compile, Triton, and Helion on RTX 3500 Ada with Nsight Compute rooflines"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 authors = [{ name = "Bhaskar Jha" }]
 requires-python = ">=3.14,<3.15"
 dependencies = [
-    "helion>=1.0.0,<2.0.0",
+    "helion==1.6.0",
     "httpx>=0.28.0,<1.0.0",
     "jsonschema>=4.23.0,<5.0.0",
     "matplotlib>=3.10.0,<4.0.0",
@@ -21,7 +21,7 @@ dependencies = [
     "pyyaml>=6.0.2,<7.0.0",
     "rich>=14.0.0,<16.0.0",
     "scipy>=1.17.0,<2.0.0",
-    "torch>=2.9.0",
+    "torch==2.15.0",
     "typer>=0.24.0,<1.0.0",
 ]
 
@@ -38,8 +38,34 @@ dev = [
     "zizmor>=1.32.0,<2.0.0",
 ]
 
+[tool.uv]
+environments = [
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'win32' and platform_machine == 'AMD64'",
+]
+
 [tool.ruff]
 target-version = "py314"
 line-length = 100
 src = ["src", "tests", "scripts"]
 extend-exclude = ["src/fusebox/kernels/agent_arm/generated_*.py"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "SIM", "RUF", "S"]
+ignore = ["B008", "S101", "S105", "S106", "S603", "S607"]
+
+[tool.pyrefly]
+python_version = "3.14"
+project-includes = ["src", "tests", "scripts"]
+project-excludes = ["src/fusebox/kernels/agent_arm/generated_*.py"]
+search_path = [".", "src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
+addopts = "-ra -q"
+markers = [
+    "gpu: tests requiring local NVIDIA CUDA GPU",
+    "ncu: tests requiring local NVIDIA Nsight Compute counter access",
+    "triton_cpu: tests requiring Linux Triton CPU interpreter (TRITON_INTERPRET=1)",
+]
