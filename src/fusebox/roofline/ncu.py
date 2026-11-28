@@ -211,7 +211,7 @@ def run_ncu_csv(
     kernel_regex: str | None = None,
     metrics: list[str] | None = None,
     launch_count: int | None = 1,
-    
+    profile_from_start: bool = True,
     timeout_s: int = 120,
 ) -> NcCaptureOutcome:
     """Invoke local ncu CLI in CSV mode without bypassing permissions."""
@@ -233,6 +233,8 @@ def run_ncu_csv(
         "--metrics",
         ",".join(metrics or DEFAULT_NCU_METRICS),
     ]
+    if not profile_from_start:
+        cmd.extend(["--profile-from-start", "off"])
     if launch_count is not None:
         cmd.extend(["--launch-count", str(launch_count)])
     if kernel_regex:

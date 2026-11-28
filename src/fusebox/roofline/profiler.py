@@ -108,6 +108,7 @@ def run_profile_delta(
             [sys.executable, "-c", snippet],
             kernel_regex=None,
             launch_count=None,
+            profile_from_start=False,
         )
         ncu_outcomes[label] = outcome
         if not outcome.ok and outcome.status == "blocked_ERR_NVGPUCTRPERM":
