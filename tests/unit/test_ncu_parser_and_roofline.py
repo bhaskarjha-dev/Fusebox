@@ -12,6 +12,7 @@ from fusebox.roofline.analytical import (
 )
 from fusebox.roofline.ncu import (
     NcKernelMetrics,
+    aggregate_ncu_metrics,
     cross_check_analytical,
     parse_ncu_csv,
 )
@@ -77,3 +78,14 @@ def test_roofline_plot_size_under_200kb(tmp_path: Path) -> None:
     assert out.stat().st_size <= 200 * 1024
 
 
+def test_aggregate_multi_kernel_ncu_metrics() -> None:
+    """Verify multi-pass ncu summation and duration-weighted occupancy/L2 rates."""
+    p1 = NcKernelMetrics("pass1", 50_000_000.0, 1_000_000.0, 2.0, 90.0, 100.0, 100_000.0)
+    p2 = NcKernelMetrics("pass2", 50_000_000.0, 20_000_000.0, 50.0, 80.0, 40.0, 300_000.0)
+    agg = aggregate_ncu_metrics([p1, p2], name="pre_2pass")
+    assert agg.dram_bytes_read == 100_000_000.0
+    assert agg.dram_bytes_write == 21_000_000.0
+    assert agg.duration_ns == 400_000.0
+    assert agg.flops_f32 == 140.0
+    assert abs(agg.l2_hit_rate_pct - 38.0) < 1e-6
+    assert abs(agg.achieved_occupancy_pct - 82.5) < 1e-6
