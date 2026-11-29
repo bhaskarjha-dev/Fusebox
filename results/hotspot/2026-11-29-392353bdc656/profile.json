@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-11-29",
+  "commit_sha": "392353bdc656",
+  "hardware": "NVIDIA RTX 3500 Ada Generation Laptop GPU",
+  "device_type": "cuda",
+  "dtype": "bfloat16",
+  "model_fixture": {
+    "name": "scratchlm-nanochat-12l",
+    "n_layers": 12,
+    "d_model": 768,
+    "n_heads": 6,
+    "n_kv_heads": 6,
+    "head_dim": 128,
+    "mlp_dim": 2048,
+    "vocab_size": 32768,
+    "max_seq_len": 2048,
+    "norm_eps": 1e-06
+  },
+  "external_scratchlm_repo": null,
+  "workload": {
+    "batch_size": 4,
+    "prefill_len": 512,
+    "decode_steps": 32
+  },
+  "profile_steps": 33,
+  "total_profiled_ms": 306.0866,
+  "operator_breakdown": [
+    {
+      "operator": "rmsnorm",
+      "cuda_time_ms": 109.9802,
+      "cpu_wall_ms": 139.071,
+      "calls": 825,
+      "share_pct": 35.93,
+      "cpu_share_pct": 28.98
+    },
+    {
+      "operator": "rope",
+      "cuda_time_ms": 94.0375,
+      "cpu_wall_ms": 120.9695,
+      "calls": 396,
+      "share_pct": 30.72,
+      "cpu_share_pct": 25.2
+    },
+    {
+      "operator": "linear_gemm",
+      "cuda_time_ms": 72.9101,
+      "cpu_wall_ms": 130.1171,
+      "calls": 1617,
+      "share_pct": 23.82,
+      "cpu_share_pct": 27.11
+    },
+    {
+      "operator": "kv_cache_update",
+      "cuda_time_ms": 10.9637,
+      "cpu_wall_ms": 16.1684,
+      "calls": 396,
+      "share_pct": 3.58,
+      "cpu_share_pct": 3.37
+    },
+    {
+      "operator": "attention_sdpa",
+      "cuda_time_ms": 9.648,
+      "cpu_wall_ms": 34.3446,
+      "calls": 396,
+      "share_pct": 3.15,
+      "cpu_share_pct": 7.16
+    },
+    {
+      "operator": "mlp_swiglu",
+      "cuda_time_ms": 7.2778,
+      "cpu_wall_ms": 17.1728,
+      "calls": 396,
+      "share_pct": 2.38,
+      "cpu_share_pct": 3.58
+    },
+    {
+      "operator": "residual_add",
+      "cuda_time_ms": 1.1416,
+      "cpu_wall_ms": 19.187,
+      "calls": 792,
+      "share_pct": 0.37,
+      "cpu_share_pct": 4.0
+    },
+    {
+      "operator": "embedding",
+      "cuda_time_ms": 0.1276,
+      "cpu_wall_ms": 2.9323,
+      "calls": 33,
+      "share_pct": 0.04,
+      "cpu_share_pct": 0.61
+    }
+  ],
+  "top_ranked_operator": {
+    "operator": "rmsnorm",
+    "cuda_time_ms": 109.9802,
+    "cpu_wall_ms": 139.071,
+    "calls": 825,
+    "share_pct": 35.93,
+    "cpu_share_pct": 28.98
+  },
+  "selection_locked": true,
+  "selected_hotspot": {
+    "operator": "rmsnorm",
+    "cuda_time_ms": 109.9802,
+    "cpu_wall_ms": 139.071,
+    "calls": 825,
+    "share_pct": 35.93,
+    "cpu_share_pct": 28.98
+  },
+  "calibration_kernel": "softmax",
+  "elapsed_s": 7.58
+}
