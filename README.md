@@ -1,5 +1,7 @@
 # Fusebox
 
+[![CI](https://github.com/bhaskarjha-dev/Fusebox/actions/workflows/ci.yml/badge.svg)](https://github.com/bhaskarjha-dev/Fusebox/actions/workflows/ci.yml)
+
 Profile-guided GPU kernel analysis comparing eager PyTorch, `torch.compile`, hand-written Triton, and autotuned Helion on `NVIDIA RTX 3500 Ada Generation Laptop GPU` (`12 GB`, `SM 8.9`), paired with local CUDA C++ calibration, a coding-agent comparison arm, Nsight Compute (`ncu`) roofline analysis, and end-to-end language model throughput measurements.
 
 ## Evidence Summary

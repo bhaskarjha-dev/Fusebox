@@ -234,7 +234,7 @@ def build_evidence_report(repo_root: Path = Path(".")) -> dict[str, Any]:
     return {
         "schema_version": "1.0.0",
         "project": "fusebox",
-        "repository": "https://github.com/bhaskarjha-dev/fusebox",
+        "repository": "https://github.com/bhaskarjha-dev/Fusebox",
         "generated_at": datetime.now(UTC).isoformat(),
         "commit_sha": resolved_commit,
         "ci_run_url": os.getenv("CI_RUN_URL") or None,

@@ -103,7 +103,7 @@ class EvidenceReport(BaseModel):
 
     schema_version: str = "1.0.0"
     project: str = "fusebox"
-    repository: str = "https://github.com/bhaskarjha-dev/fusebox"
+    repository: str = "https://github.com/bhaskarjha-dev/Fusebox"
     generated_at: str
     commit_sha: str
     ci_run_url: str | None = None

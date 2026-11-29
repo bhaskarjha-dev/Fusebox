@@ -28,6 +28,10 @@ dependencies = [
 [project.scripts]
 fusebox = "fusebox.cli:app"
 
+[project.urls]
+Repository = "https://github.com/bhaskarjha-dev/Fusebox"
+Issues = "https://github.com/bhaskarjha-dev/Fusebox/issues"
+
 [dependency-groups]
 dev = [
     "hypothesis>=6.150.0,<7.0.0",
