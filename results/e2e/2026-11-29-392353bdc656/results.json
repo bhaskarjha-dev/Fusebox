@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "scratchlm_e2e",
+  "suite_kind": "offline",
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "commit_sha": "392353bdc656",
+  "timestamp": "2026-11-29T03:44:19.315566+00:00",
+  "inspect_version": "n/a-kernel-suite",
+  "holdout_version": "standalone-1.0.0",
+  "environment": {
+    "gpu_name": "NVIDIA RTX 3500 Ada Generation Laptop GPU",
+    "device_type": "cuda"
+  },
+  "metrics": [
+    {
+      "name": "decode_tok_s_baseline",
+      "role": "invariant",
+      "value": 412.359,
+      "ci_low": 377.424,
+      "ci_high": 440.925,
+      "ci_method": "percentile_bootstrap",
+      "resamples": 10000,
+      "n": 12
+    },
+    {
+      "name": "decode_tok_s_tuned",
+      "role": "gated",
+      "value": 486.195,
+      "ci_low": 412.254,
+      "ci_high": 505.563,
+      "ci_method": "percentile_bootstrap",
+      "resamples": 10000,
+      "n": 12
+    }
+  ],
+  "run_config": {
+    "mode": "cuda",
+    "repeats": 12,
+    "batch_size": 4,
+    "prefill_len": 512,
+    "decode_tokens": 64,
+    "baseline_prefill_tok_s": 131519.28,
+    "tuned_prefill_tok_s": 143265.16,
+    "baseline_decode_tok_s": 412.36,
+    "tuned_decode_tok_s": 486.19,
+    "decode_delta_tok_s": 73.84,
+    "delta_ci_low": 46.47,
+    "delta_ci_high": 75.84,
+    "observed_decode_speedup": 1.1791,
+    "hotspot_time_fraction": 0.3593,
+    "microbenchmark_speedup": 5.2439,
+    "amdahl_predicted_speedup": 1.41,
+    "headline_summary": "decode 412.4 to 486.2 tok/s (1.179x; Amdahl pred 1.410x)"
+  }
+}

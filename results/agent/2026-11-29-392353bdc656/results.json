@@ -1,0 +1,489 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "agent_arm_rmsnorm",
+  "suite_kind": "agent",
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "cf92e5b6254af1dd9cda076ba7d5ed6d4f4c617e76d8d6279d72e2402396ccd8",
+  "commit_sha": "392353bdc656",
+  "timestamp": "2026-11-29T03:43:58.412561+00:00",
+  "inspect_version": "n/a-kernel-suite",
+  "holdout_version": "standalone-1.0.0",
+  "environment": {
+    "gpu_name": "NVIDIA RTX 3500 Ada Generation Laptop GPU",
+    "agent_model": "gemma4:e4b"
+  },
+  "compute": {
+    "gpu_model": "NVIDIA RTX 3500 Ada Generation Laptop GPU",
+    "gpu_hours": 0.044156,
+    "list_price_equivalent_inr": 2.6118,
+    "cash_spent_inr": 0.0,
+    "out_of_pocket_inr": 0.0,
+    "rate_table_date": "2026-11-28"
+  },
+  "metrics": [
+    {
+      "name": "agent_v0_pass_rate",
+      "role": "warn",
+      "value": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "ci_method": "exact",
+      "resamples": 0,
+      "n": 69
+    },
+    {
+      "name": "agent_post_analysis_pass_rate",
+      "role": "gated",
+      "value": 1.0,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "ci_method": "exact",
+      "resamples": 0,
+      "n": 69
+    }
+  ],
+  "run_config": {
+    "mode": "cuda",
+    "model_id": "gemma4:e4b",
+    "total_cases": 69,
+    "v0_passed": 0,
+    "v0_failures": [
+      {
+        "case_id": "N01",
+        "op_name": "rmsnorm",
+        "impl_name": "agent_v0",
+        "dtype_name": "fp32",
+        "passed": false,
+        "same_dtype_ok": false,
+        "fp64_bound_ok": false,
+        "nan_parity_ok": false,
+        "max_abs_err_vs_fp64": Infinity,
+        "torch_abs_err_vs_fp64": 0.0,
+        "allowed_fp64_bound": 0.0,
+        "max_abs_diff_same_dtype": Infinity,
+        "error_message": "SyntaxError: f-string: newlines are not allowed in format specifiers for single quoted f-strings (generated_v0.py, line 162)"
+      },
+      {
+        "case_id": "N02",
+        "op_name": "rmsnorm",
+        "impl_name": "agent_v0",
+        "dtype_name": "fp32",
+        "passed": false,
+        "same_dtype_ok": false,
+        "fp64_bound_ok": false,
+        "nan_parity_ok": false,
+        "max_abs_err_vs_fp64": Infinity,
+        "torch_abs_err_vs_fp64": 0.0,
+        "allowed_fp64_bound": 0.0,
+        "max_abs_diff_same_dtype": Infinity,
+        "error_message": "SyntaxError: f-string: newlines are not allowed in format specifiers for single quoted f-strings (generated_v0.py, line 162)"
+      },
+      {
+        "case_id": "N03",
+        "op_name": "rmsnorm",
+        "impl_name": "agent_v0",
+        "dtype_name": "fp32",
+        "passed": false,
+        "same_dtype_ok": false,
+        "fp64_bound_ok": false,
+        "nan_parity_ok": false,
+        "max_abs_err_vs_fp64": Infinity,
+        "torch_abs_err_vs_fp64": 0.0,
+        "allowed_fp64_bound": 0.0,
+        "max_abs_diff_same_dtype": Infinity,
+        "error_message": "SyntaxError: f-string: newlines are not allowed in format specifiers for single quoted f-strings (generated_v0.py, line 162)"
+      },
+      {
+        "case_id": "N04",
+        "op_name": "rmsnorm",
+        "impl_name": "agent_v0",
+        "dtype_name": "fp32",
+        "passed": false,
+        "same_dtype_ok": false,
+        "fp64_bound_ok": false,
+        "nan_parity_ok": false,
+        "max_abs_err_vs_fp64": Infinity,
+        "torch_abs_err_vs_fp64": 0.0,
+        "allowed_fp64_bound": 0.0,
+        "max_abs_diff_same_dtype": Infinity,
+        "error_message": "SyntaxError: f-string: newlines are not allowed in format specifiers for single quoted f-strings (generated_v0.py, line 162)"
+      },
+      {
+        "case_id": "N05",
+        "op_name": "rmsnorm",
+        "impl_name": "agent_v0",
+        "dtype_name": "fp32",
+        "passed": false,
+        "same_dtype_ok": false,
+        "fp64_bound_ok": false,
+        "nan_parity_ok": false,
+        "max_abs_err_vs_fp64": Infinity,
+        "torch_abs_err_vs_fp64": 0.0,
+        "allowed_fp64_bound": 0.0,
+        "max_abs_diff_same_dtype": Infinity,
+        "error_message": "SyntaxError: f-string: newlines are not allowed in format specifiers for single quoted f-strings (generated_v0.py, line 162)"
+      },
+      {
+        "case_id": "N06",
+        "op_name": "rmsnorm",
+        "impl_name": "agent_v0",
+        "dtype_name": "fp32",
+        "passed": false,
+        "same_dtype_ok": false,
+        "fp64_bound_ok": false,
+        "nan_parity_ok": false,
+        "max_abs_err_vs_fp64": Infinity,
+        "torch_abs_err_vs_fp64": 0.0,
+        "allowed_fp64_bound": 0.0,
+        "max_abs_diff_same_dtype": Infinity,
+        "error_message": "SyntaxError: f-string: newlines are not allowed in format specifiers for single quoted f-strings (generated_v0.py, line 162)"
+      },
+      {
+        "case_id": "N07",
+        "op_name": "rmsnorm",
+        "impl_name": "agent_v0",
+        "dtype_name": "fp32",
+        "passed": false,
+        "same_dtype_ok": false,
+        "fp64_bound_ok": false,
+        "nan_parity_ok": false,
+        "max_abs_err_vs_fp64": Infinity,
+        "torch_abs_err_vs_fp64": 0.0,
+        "allowed_fp64_bound": 0.0,
+        "max_abs_diff_same_dtype": Infinity,
+        "error_message": "SyntaxError: f-string: newlines are not allowed in format specifiers for single quoted f-strings (generated_v0.py, line 162)"
+      },
+      {
+        "case_id": "N08",
+        "op_name": "rmsnorm",
+        "impl_name": "agent_v0",
+        "dtype_name": "fp32",
+        "passed": false,
+        "same_dtype_ok": false,
+        "fp64_bound_ok": false,
+        "nan_parity_ok": false,
+        "max_abs_err_vs_fp64": Infinity,
+        "torch_abs_err_vs_fp64": 0.0,
+        "allowed_fp64_bound": 0.0,
+        "max_abs_diff_same_dtype": Infinity,
+        "error_message": "SyntaxError: f-string: newlines are not allowed in format specifiers for single quoted f-strings (generated_v0.py, line 162)"
+      },
+      {
+        "case_id": "N09",
+        "op_name": "rmsnorm",
+        "impl_name": "agent_v0",
+        "dtype_name": "fp32",
+        "passed": false,
+        "same_dtype_ok": false,
+        "fp64_bound_ok": false,
+        "nan_parity_ok": false,
+        "max_abs_err_vs_fp64": Infinity,
+        "torch_abs_err_vs_fp64": 0.0,
+        "allowed_fp64_bound": 0.0,
+        "max_abs_diff_same_dtype": Infinity,
+        "error_message": "SyntaxError: f-string: newlines are not allowed in format specifiers for single quoted f-strings (generated_v0.py, line 162)"
+      },
+      {
+        "case_id": "N10",
+        "op_name": "rmsnorm",
+        "impl_name": "agent_v0",
+        "dtype_name": "fp32",
+        "passed": false,
+        "same_dtype_ok": false,
+        "fp64_bound_ok": false,
+        "nan_parity_ok": false,
+        "max_abs_err_vs_fp64": Infinity,
+        "torch_abs_err_vs_fp64": 0.0,
+        "allowed_fp64_bound": 0.0,
+        "max_abs_diff_same_dtype": Infinity,
+        "error_message": "SyntaxError: f-string: newlines are not allowed in format specifiers for single quoted f-strings (generated_v0.py, line 162)"
+      }
+    ],
+    "post_passed": 69,
+    "v0_vs_compile_geomean": 0.0,
+    "post_vs_compile_geomean": 1.41,
+    "headline_summary": "v0 0/69 pass (0.00x compile); post 69/69 pass (1.41x compile)",
+    "bench_rows": [
+      {
+        "shape_id": "N06",
+        "impl_name": "library",
+        "p50_ms": 0.00614,
+        "cv": 0.1556,
+        "vs_compile": {
+          "candidate_name": "library",
+          "baseline_name": "torch.compile",
+          "ratio_p50": 0.8333332828058517,
+          "ci_low": 0.8333332828058517,
+          "ci_high": 0.8333332828058517,
+          "bands_non_overlapping": false,
+          "verdict": "unstable"
+        },
+        "vs_library": null
+      },
+      {
+        "shape_id": "N06",
+        "impl_name": "torch.compile",
+        "p50_ms": 0.00512,
+        "cv": 0.1195,
+        "vs_compile": null,
+        "vs_library": {
+          "candidate_name": "torch.compile",
+          "baseline_name": "library",
+          "ratio_p50": 1.2000000727595779,
+          "ci_low": 1.2000000727595779,
+          "ci_high": 1.2000000727595779,
+          "bands_non_overlapping": false,
+          "verdict": "unstable"
+        }
+      },
+      {
+        "shape_id": "N06",
+        "impl_name": "agent_post_analysis",
+        "p50_ms": 0.0041,
+        "cv": 0.1159,
+        "vs_compile": {
+          "candidate_name": "agent_post_analysis",
+          "baseline_name": "torch.compile",
+          "ratio_p50": 1.2499999715782906,
+          "ci_low": 1.2403101159956917,
+          "ci_high": 1.2499999715782906,
+          "bands_non_overlapping": false,
+          "verdict": "unstable"
+        },
+        "vs_library": {
+          "candidate_name": "agent_post_analysis",
+          "baseline_name": "library",
+          "ratio_p50": 1.500000056843419,
+          "ci_low": 1.4883722294392707,
+          "ci_high": 1.500000056843419,
+          "bands_non_overlapping": false,
+          "verdict": "unstable"
+        }
+      },
+      {
+        "shape_id": "N09",
+        "impl_name": "library",
+        "p50_ms": 0.00819,
+        "cv": 0.3689,
+        "vs_compile": {
+          "candidate_name": "library",
+          "baseline_name": "torch.compile",
+          "ratio_p50": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.1230469027555756,
+          "bands_non_overlapping": false,
+          "verdict": "unstable"
+        },
+        "vs_library": null
+      },
+      {
+        "shape_id": "N09",
+        "impl_name": "torch.compile",
+        "p50_ms": 0.00819,
+        "cv": 0.1439,
+        "vs_compile": null,
+        "vs_library": {
+          "candidate_name": "torch.compile",
+          "baseline_name": "library",
+          "ratio_p50": 1.0,
+          "ci_low": 0.8888888552039012,
+          "ci_high": 1.0,
+          "bands_non_overlapping": false,
+          "verdict": "unstable"
+        }
+      },
+      {
+        "shape_id": "N09",
+        "impl_name": "agent_post_analysis",
+        "p50_ms": 0.00614,
+        "cv": 0.1296,
+        "vs_compile": {
+          "candidate_name": "agent_post_analysis",
+          "baseline_name": "torch.compile",
+          "ratio_p50": 1.3333332828058517,
+          "ci_low": 1.3333332828058517,
+          "ci_high": 1.4947916271920716,
+          "bands_non_overlapping": false,
+          "verdict": "unstable"
+        },
+        "vs_library": {
+          "candidate_name": "agent_post_analysis",
+          "baseline_name": "library",
+          "ratio_p50": 1.3333332828058517,
+          "ci_low": 1.3333332828058517,
+          "ci_high": 1.3333332828058517,
+          "bands_non_overlapping": false,
+          "verdict": "unstable"
+        }
+      },
+      {
+        "shape_id": "N11",
+        "impl_name": "library",
+        "p50_ms": 0.01331,
+        "cv": 0.3935,
+        "vs_compile": {
+          "candidate_name": "library",
+          "baseline_name": "torch.compile",
+          "ratio_p50": 1.3076923453636864,
+          "ci_low": 1.2142857189259932,
+          "ci_high": 1.3076923453636864,
+          "bands_non_overlapping": false,
+          "verdict": "unstable"
+        },
+        "vs_library": null
+      },
+      {
+        "shape_id": "N11",
+        "impl_name": "torch.compile",
+        "p50_ms": 0.01741,
+        "cv": 0.064,
+        "vs_compile": null,
+        "vs_library": {
+          "candidate_name": "torch.compile",
+          "baseline_name": "library",
+          "ratio_p50": 0.7647058603236582,
+          "ci_low": 0.7647058603236582,
+          "ci_high": 0.8235294086176654,
+          "bands_non_overlapping": false,
+          "verdict": "unstable"
+        }
+      },
+      {
+        "shape_id": "N11",
+        "impl_name": "agent_post_analysis",
+        "p50_ms": 0.01229,
+        "cv": 0.1081,
+        "vs_compile": {
+          "candidate_name": "agent_post_analysis",
+          "baseline_name": "torch.compile",
+          "ratio_p50": 1.4166666414029259,
+          "ci_low": 1.4166666414029259,
+          "ci_high": 1.4166666414029259,
+          "bands_non_overlapping": true,
+          "verdict": "unstable"
+        },
+        "vs_library": {
+          "candidate_name": "agent_post_analysis",
+          "baseline_name": "library",
+          "ratio_p50": 1.0833332828058517,
+          "ci_low": 1.0833332828058517,
+          "ci_high": 1.1666666414029259,
+          "bands_non_overlapping": false,
+          "verdict": "unstable"
+        }
+      },
+      {
+        "shape_id": "N12",
+        "impl_name": "library",
+        "p50_ms": 0.02048,
+        "cv": 0.4838,
+        "vs_compile": {
+          "candidate_name": "library",
+          "baseline_name": "torch.compile",
+          "ratio_p50": 1.350000036379789,
+          "ci_low": 1.3000000181898945,
+          "ci_high": 1.350000036379789,
+          "bands_non_overlapping": false,
+          "verdict": "unstable"
+        },
+        "vs_library": null
+      },
+      {
+        "shape_id": "N12",
+        "impl_name": "torch.compile",
+        "p50_ms": 0.02765,
+        "cv": 0.0548,
+        "vs_compile": null,
+        "vs_library": {
+          "candidate_name": "torch.compile",
+          "baseline_name": "library",
+          "ratio_p50": 0.7407407207792659,
+          "ci_low": 0.7407407207792659,
+          "ci_high": 0.7692307584675182,
+          "bands_non_overlapping": false,
+          "verdict": "unstable"
+        }
+      },
+      {
+        "shape_id": "N12",
+        "impl_name": "agent_post_analysis",
+        "p50_ms": 0.01843,
+        "cv": 0.0674,
+        "vs_compile": {
+          "candidate_name": "agent_post_analysis",
+          "baseline_name": "torch.compile",
+          "ratio_p50": 1.4999999494725182,
+          "ci_low": 1.4479166256130878,
+          "ci_high": 1.4999999494725182,
+          "bands_non_overlapping": true,
+          "verdict": "unstable"
+        },
+        "vs_library": {
+          "candidate_name": "agent_post_analysis",
+          "baseline_name": "library",
+          "ratio_p50": 1.1111110437411356,
+          "ci_low": 1.1111110437411356,
+          "ci_high": 1.112847168010445,
+          "bands_non_overlapping": false,
+          "verdict": "unstable"
+        }
+      },
+      {
+        "shape_id": "N15",
+        "impl_name": "library",
+        "p50_ms": 0.00922,
+        "cv": 0.3738,
+        "vs_compile": {
+          "candidate_name": "library",
+          "baseline_name": "torch.compile",
+          "ratio_p50": 1.2222221885372344,
+          "ci_low": 1.2222221885372344,
+          "ci_high": 1.2222221885372344,
+          "bands_non_overlapping": false,
+          "verdict": "unstable"
+        },
+        "vs_library": null
+      },
+      {
+        "shape_id": "N15",
+        "impl_name": "torch.compile",
+        "p50_ms": 0.01126,
+        "cv": 0.0804,
+        "vs_compile": null,
+        "vs_library": {
+          "candidate_name": "torch.compile",
+          "baseline_name": "library",
+          "ratio_p50": 0.8181818407312734,
+          "ci_low": 0.8181818407312734,
+          "ci_high": 0.8181818407312734,
+          "bands_non_overlapping": false,
+          "verdict": "unstable"
+        }
+      },
+      {
+        "shape_id": "N15",
+        "impl_name": "agent_post_analysis",
+        "p50_ms": 0.00717,
+        "cv": 0.0806,
+        "vs_compile": {
+          "candidate_name": "agent_post_analysis",
+          "baseline_name": "torch.compile",
+          "ratio_p50": 1.5714285621480133,
+          "ci_low": 1.5714285621480133,
+          "ci_high": 1.5714285621480133,
+          "bands_non_overlapping": true,
+          "verdict": "unstable"
+        },
+        "vs_library": {
+          "candidate_name": "agent_post_analysis",
+          "baseline_name": "library",
+          "ratio_p50": 1.2857143135559599,
+          "ci_low": 1.2857143135559599,
+          "ci_high": 1.2857143135559599,
+          "bands_non_overlapping": true,
+          "verdict": "unstable"
+        }
+      }
+    ]
+  }
+}

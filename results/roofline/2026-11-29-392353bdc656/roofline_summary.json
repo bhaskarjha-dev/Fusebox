@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-11-29",
+  "commit_sha": "392353bdc656",
+  "hardware": "NVIDIA RTX 3500 Ada Generation Laptop GPU",
+  "shape": "32768x768",
+  "dtype": "bf16",
+  "ncu_captured": true,
+  "ncu_status": "ok",
+  "ncu_error": "",
+  "ncu_pre_kernels": [
+    {
+      "kernel_name": "_rmsnorm_pre_pass1_inv_rms_kernel",
+      "dram_bytes_read": 50341632.0,
+      "dram_bytes_write": 1007872.0,
+      "l2_hit_rate_pct": 2.13,
+      "achieved_occupancy_pct": 89.89,
+      "flops_f32": 100663296.0,
+      "duration_ns": 159904.0
+    },
+    {
+      "kernel_name": "_rmsnorm_pre_pass2_scale_kernel",
+      "dram_bytes_read": 50467840.0,
+      "dram_bytes_write": 18644736.0,
+      "l2_hit_rate_pct": 50.4,
+      "achieved_occupancy_pct": 83.99,
+      "flops_f32": 33554432.0,
+      "duration_ns": 179936.0
+    }
+  ],
+  "ncu_post_kernels": [
+    {
+      "kernel_name": "_rmsnorm_post_single_pass_kernel",
+      "dram_bytes_read": 50343808.0,
+      "dram_bytes_write": 19778304.0,
+      "l2_hit_rate_pct": 50.12,
+      "achieved_occupancy_pct": 92.4,
+      "flops_f32": 134217728.0,
+      "duration_ns": 229440.0
+    }
+  ],
+  "ncu_variants": {
+    "pre_change_2pass": {
+      "kernel_name": "pre_change_2pass",
+      "dram_bytes_read": 100809472.0,
+      "dram_bytes_write": 19652608.0,
+      "l2_hit_rate_pct": 27.69,
+      "achieved_occupancy_pct": 86.77,
+      "flops_f32": 134217728.0,
+      "duration_ns": 339840.0
+    },
+    "post_change_1pass": {
+      "kernel_name": "_rmsnorm_post_single_pass_kernel",
+      "dram_bytes_read": 50343808.0,
+      "dram_bytes_write": 19778304.0,
+      "l2_hit_rate_pct": 50.12,
+      "achieved_occupancy_pct": 92.4,
+      "flops_f32": 134217728.0,
+      "duration_ns": 229440.0
+    },
+    "torch.compile": {
+      "kernel_name": "triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_0",
+      "dram_bytes_read": 50338944.0,
+      "dram_bytes_write": 17570560.0,
+      "l2_hit_rate_pct": 50.23,
+      "achieved_occupancy_pct": 47.83,
+      "flops_f32": 106954752.0,
+      "duration_ns": 217984.0
+    },
+    "library": {
+      "kernel_name": "void unnamed>::vectorized_layer_norm_kernel<BFloat16, float, 1>(int, T2, const T1 *, const T1 *, const T1 *, T2 *, T2 *, T1 *)",
+      "dram_bytes_read": 50361984.0,
+      "dram_bytes_write": 24261760.0,
+      "l2_hit_rate_pct": 58.36,
+      "achieved_occupancy_pct": 89.48,
+      "flops_f32": 126255104.0,
+      "duration_ns": 259776.0
+    },
+    "helion": {
+      "kernel_name": "_helion__helion_rmsnorm_kernel",
+      "dram_bytes_read": 50343296.0,
+      "dram_bytes_write": 20621184.0,
+      "l2_hit_rate_pct": 50.11,
+      "achieved_occupancy_pct": 92.14,
+      "flops_f32": 134217728.0,
+      "duration_ns": 231808.0
+    }
+  },
+  "kernel_count": 6,
+  "pre_post_speedup": 1.32,
+  "rows": [
+    {
+      "variant": "pre_change_2pass",
+      "p50_ms": 0.39322,
+      "cv": 0.1116,
+      "analytical_bytes": 151258624,
+      "analytical_flops": 125829120,
+      "arithmetic_intensity": 0.8319,
+      "effective_bw_gb_s": 384.67,
+      "achieved_gflops": 320.0,
+      "bottleneck": "memory_bandwidth_bound",
+      "ncu_dram_read_bytes": 100809472,
+      "ncu_dram_write_bytes": 19652608,
+      "ncu_dram_bytes": 120462080,
+      "ncu_l2_hit_pct": 27.69,
+      "ncu_occupancy_pct": 86.77,
+      "ncu_duration_us": 339.84
+    },
+    {
+      "variant": "post_change_1pass",
+      "p50_ms": 0.29798,
+      "cv": 0.0983,
+      "analytical_bytes": 100664832,
+      "analytical_flops": 125829120,
+      "arithmetic_intensity": 1.25,
+      "effective_bw_gb_s": 337.82,
+      "achieved_gflops": 422.27,
+      "bottleneck": "memory_bandwidth_bound",
+      "ncu_dram_read_bytes": 50343808,
+      "ncu_dram_write_bytes": 19778304,
+      "ncu_dram_bytes": 70122112,
+      "ncu_l2_hit_pct": 50.12,
+      "ncu_occupancy_pct": 92.4,
+      "ncu_duration_us": 229.44
+    },
+    {
+      "variant": "torch.compile",
+      "p50_ms": 0.29696,
+      "cv": 0.0939,
+      "analytical_bytes": 100664832,
+      "analytical_flops": 125829120,
+      "arithmetic_intensity": 1.25,
+      "effective_bw_gb_s": 338.98,
+      "achieved_gflops": 423.72,
+      "bottleneck": "memory_bandwidth_bound",
+      "ncu_dram_read_bytes": 50338944,
+      "ncu_dram_write_bytes": 17570560,
+      "ncu_dram_bytes": 67909504,
+      "ncu_l2_hit_pct": 50.23,
+      "ncu_occupancy_pct": 47.83,
+      "ncu_duration_us": 217.98
+    },
+    {
+      "variant": "library",
+      "p50_ms": 0.29901,
+      "cv": 0.0952,
+      "analytical_bytes": 100664832,
+      "analytical_flops": 125829120,
+      "arithmetic_intensity": 1.25,
+      "effective_bw_gb_s": 336.66,
+      "achieved_gflops": 420.82,
+      "bottleneck": "memory_bandwidth_bound",
+      "ncu_dram_read_bytes": 50361984,
+      "ncu_dram_write_bytes": 24261760,
+      "ncu_dram_bytes": 74623744,
+      "ncu_l2_hit_pct": 58.36,
+      "ncu_occupancy_pct": 89.48,
+      "ncu_duration_us": 259.78
+    },
+    {
+      "variant": "helion",
+      "p50_ms": 0.29798,
+      "cv": 0.0944,
+      "analytical_bytes": 100664832,
+      "analytical_flops": 125829120,
+      "arithmetic_intensity": 1.25,
+      "effective_bw_gb_s": 337.82,
+      "achieved_gflops": 422.27,
+      "bottleneck": "memory_bandwidth_bound",
+      "ncu_dram_read_bytes": 50343296,
+      "ncu_dram_write_bytes": 20621184,
+      "ncu_dram_bytes": 70964480,
+      "ncu_l2_hit_pct": 50.11,
+      "ncu_occupancy_pct": 92.14,
+      "ncu_duration_us": 231.81
+    },
+    {
+      "variant": "eager",
+      "p50_ms": 2.61368,
+      "cv": 0.0924,
+      "analytical_bytes": 100664832,
+      "analytical_flops": 125829120,
+      "arithmetic_intensity": 1.25,
+      "effective_bw_gb_s": 38.51,
+      "achieved_gflops": 48.14,
+      "bottleneck": "latency_or_launch_bound"
+    }
+  ],
+  "headline_summary": "2-pass to 1-pass reg-cached: 0.3932 to 0.2980 ms (1.32x), ncu DRAM read 100.8 to 50.3 MB, total 120.5 to 70.1 MB (ncu 339.8 to 229.4 us)",
+  "elapsed_s": 26.45
+}
