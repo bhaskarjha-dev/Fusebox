@@ -1,0 +1,387 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "correctness_dual_oracle",
+  "suite_kind": "offline",
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "cf92e5b6254af1dd9cda076ba7d5ed6d4f4c617e76d8d6279d72e2402396ccd8",
+  "commit_sha": "392353bdc656",
+  "timestamp": "2026-11-29T03:41:28.146145+00:00",
+  "inspect_version": "n/a-kernel-suite",
+  "holdout_version": "standalone-1.0.0",
+  "environment": {
+    "gpu_name": "NVIDIA RTX 3500 Ada Generation Laptop GPU",
+    "torch_version": "2.15.0+cu132"
+  },
+  "compute": {
+    "gpu_model": "NVIDIA RTX 3500 Ada Generation Laptop GPU",
+    "gpu_hours": 0.003821,
+    "list_price_equivalent_inr": 0.226,
+    "cash_spent_inr": 0.0,
+    "out_of_pocket_inr": 0.0,
+    "rate_table_date": "2026-11-28"
+  },
+  "metrics": [
+    {
+      "name": "core_dual_oracle_pass_rate",
+      "role": "gated",
+      "value": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "ci_method": "exact",
+      "resamples": 0,
+      "n": 534
+    }
+  ],
+  "run_config": {
+    "mode": "cuda",
+    "config_fingerprint": {
+      "tolerances_sha256": "b448f6aab8bc375c5028043077af3b65959aa8a5998b6fc54a1c0c2224d2ff2c",
+      "grid_sha256": "4a7d64b3a6ebcb7d1a4a13dfb5c442658ca6ef0de1960273de37123691278630",
+      "ceilings_sha256": "5b82291a5404d1fa57eb94a7eb0d904f6b7886ceb752a3e4e545f1c4d704a974",
+      "prices_sha256": "4d394688723f7885400fd2f66e98b3c46d2758a3eb612024bfa276db881ff1a2",
+      "bundle_sha256": "cf92e5b6254af1dd9cda076ba7d5ed6d4f4c617e76d8d6279d72e2402396ccd8"
+    },
+    "samples_files": [
+      "samples_rmsnorm.jsonl",
+      "samples_softmax.jsonl"
+    ],
+    "summary": {
+      "core_passed": 534,
+      "core_total": 534,
+      "passed": 603,
+      "total": 603
+    },
+    "grouped_summary": [
+      {
+        "op_name": "rmsnorm",
+        "impl_name": "agent_post_analysis",
+        "dtype": "bf16",
+        "passed": 23,
+        "total": 23,
+        "worst_fp64_err": 0.03226553276181221,
+        "worst_torch_fp64_err": 0.03226553276181221,
+        "max_allowed_bound": 0.13698624543845656
+      },
+      {
+        "op_name": "rmsnorm",
+        "impl_name": "agent_post_analysis",
+        "dtype": "fp16",
+        "passed": 23,
+        "total": 23,
+        "worst_fp64_err": 0.00393874105066061,
+        "worst_torch_fp64_err": 0.00393874105066061,
+        "max_allowed_bound": 0.06482527623325586
+      },
+      {
+        "op_name": "rmsnorm",
+        "impl_name": "agent_post_analysis",
+        "dtype": "fp32",
+        "passed": 23,
+        "total": 23,
+        "worst_fp64_err": 1.2720164477286744e-06,
+        "worst_torch_fp64_err": 2.383412720519118e-07,
+        "max_allowed_bound": 6.478704179550141e-05
+      },
+      {
+        "op_name": "rmsnorm",
+        "impl_name": "eager",
+        "dtype": "bf16",
+        "passed": 23,
+        "total": 23,
+        "worst_fp64_err": 0.03226553276181221,
+        "worst_torch_fp64_err": 0.03226553276181221,
+        "max_allowed_bound": 0.13698624543845656
+      },
+      {
+        "op_name": "rmsnorm",
+        "impl_name": "eager",
+        "dtype": "fp16",
+        "passed": 23,
+        "total": 23,
+        "worst_fp64_err": 0.00393874105066061,
+        "worst_torch_fp64_err": 0.00393874105066061,
+        "max_allowed_bound": 0.06482527623325586
+      },
+      {
+        "op_name": "rmsnorm",
+        "impl_name": "eager",
+        "dtype": "fp32",
+        "passed": 23,
+        "total": 23,
+        "worst_fp64_err": 2.383412720519118e-07,
+        "worst_torch_fp64_err": 2.383412720519118e-07,
+        "max_allowed_bound": 6.478704179550141e-05
+      },
+      {
+        "op_name": "rmsnorm",
+        "impl_name": "helion",
+        "dtype": "bf16",
+        "passed": 23,
+        "total": 23,
+        "worst_fp64_err": 0.03226553276181221,
+        "worst_torch_fp64_err": 0.03226553276181221,
+        "max_allowed_bound": 0.13698624543845656
+      },
+      {
+        "op_name": "rmsnorm",
+        "impl_name": "helion",
+        "dtype": "fp16",
+        "passed": 23,
+        "total": 23,
+        "worst_fp64_err": 0.00393874105066061,
+        "worst_torch_fp64_err": 0.00393874105066061,
+        "max_allowed_bound": 0.06482527623325586
+      },
+      {
+        "op_name": "rmsnorm",
+        "impl_name": "helion",
+        "dtype": "fp32",
+        "passed": 23,
+        "total": 23,
+        "worst_fp64_err": 1.2720164477286744e-06,
+        "worst_torch_fp64_err": 2.383412720519118e-07,
+        "max_allowed_bound": 6.478704179550141e-05
+      },
+      {
+        "op_name": "rmsnorm",
+        "impl_name": "library",
+        "dtype": "bf16",
+        "passed": 23,
+        "total": 23,
+        "worst_fp64_err": 0.015622824430465698,
+        "worst_torch_fp64_err": 0.03226553276181221,
+        "max_allowed_bound": 0.13698624543845656
+      },
+      {
+        "op_name": "rmsnorm",
+        "impl_name": "library",
+        "dtype": "fp16",
+        "passed": 23,
+        "total": 23,
+        "worst_fp64_err": 0.0019527804106473923,
+        "worst_torch_fp64_err": 0.00393874105066061,
+        "max_allowed_bound": 0.06482527623325586
+      },
+      {
+        "op_name": "rmsnorm",
+        "impl_name": "library",
+        "dtype": "fp32",
+        "passed": 23,
+        "total": 23,
+        "worst_fp64_err": 1.2751061149174348e-06,
+        "worst_torch_fp64_err": 2.383412720519118e-07,
+        "max_allowed_bound": 6.478704179550141e-05
+      },
+      {
+        "op_name": "rmsnorm",
+        "impl_name": "torch.compile",
+        "dtype": "bf16",
+        "passed": 23,
+        "total": 23,
+        "worst_fp64_err": 0.015622824430465698,
+        "worst_torch_fp64_err": 0.03226553276181221,
+        "max_allowed_bound": 0.13698624543845656
+      },
+      {
+        "op_name": "rmsnorm",
+        "impl_name": "torch.compile",
+        "dtype": "fp16",
+        "passed": 23,
+        "total": 23,
+        "worst_fp64_err": 0.0019527804106473923,
+        "worst_torch_fp64_err": 0.00393874105066061,
+        "max_allowed_bound": 0.06482527623325586
+      },
+      {
+        "op_name": "rmsnorm",
+        "impl_name": "torch.compile",
+        "dtype": "fp32",
+        "passed": 23,
+        "total": 23,
+        "worst_fp64_err": 1.2720164477286744e-06,
+        "worst_torch_fp64_err": 2.383412720519118e-07,
+        "max_allowed_bound": 6.478704179550141e-05
+      },
+      {
+        "op_name": "rmsnorm",
+        "impl_name": "triton",
+        "dtype": "bf16",
+        "passed": 23,
+        "total": 23,
+        "worst_fp64_err": 0.03226553276181221,
+        "worst_torch_fp64_err": 0.03226553276181221,
+        "max_allowed_bound": 0.13698624543845656
+      },
+      {
+        "op_name": "rmsnorm",
+        "impl_name": "triton",
+        "dtype": "fp16",
+        "passed": 23,
+        "total": 23,
+        "worst_fp64_err": 0.00393874105066061,
+        "worst_torch_fp64_err": 0.00393874105066061,
+        "max_allowed_bound": 0.06482527623325586
+      },
+      {
+        "op_name": "rmsnorm",
+        "impl_name": "triton",
+        "dtype": "fp32",
+        "passed": 23,
+        "total": 23,
+        "worst_fp64_err": 1.2720164477286744e-06,
+        "worst_torch_fp64_err": 2.383412720519118e-07,
+        "max_allowed_bound": 6.478704179550141e-05
+      },
+      {
+        "op_name": "rmsnorm",
+        "impl_name": "triton_pre",
+        "dtype": "bf16",
+        "passed": 23,
+        "total": 23,
+        "worst_fp64_err": 0.03226553276181221,
+        "worst_torch_fp64_err": 0.03226553276181221,
+        "max_allowed_bound": 0.13698624543845656
+      },
+      {
+        "op_name": "rmsnorm",
+        "impl_name": "triton_pre",
+        "dtype": "fp16",
+        "passed": 23,
+        "total": 23,
+        "worst_fp64_err": 0.00393874105066061,
+        "worst_torch_fp64_err": 0.00393874105066061,
+        "max_allowed_bound": 0.06482527623325586
+      },
+      {
+        "op_name": "rmsnorm",
+        "impl_name": "triton_pre",
+        "dtype": "fp32",
+        "passed": 23,
+        "total": 23,
+        "worst_fp64_err": 1.2720164477286744e-06,
+        "worst_torch_fp64_err": 2.383412720519118e-07,
+        "max_allowed_bound": 6.478704179550141e-05
+      },
+      {
+        "op_name": "softmax",
+        "impl_name": "softmax_compile",
+        "dtype": "bf16",
+        "passed": 10,
+        "total": 10,
+        "worst_fp64_err": 0.0017544078364248872,
+        "worst_torch_fp64_err": 0.0017544078364248872,
+        "max_allowed_bound": 0.03
+      },
+      {
+        "op_name": "softmax",
+        "impl_name": "softmax_compile",
+        "dtype": "fp16",
+        "passed": 10,
+        "total": 10,
+        "worst_fp64_err": 0.0002213907779210489,
+        "worst_torch_fp64_err": 0.0002213907779210489,
+        "max_allowed_bound": 0.011
+      },
+      {
+        "op_name": "softmax",
+        "impl_name": "softmax_compile",
+        "dtype": "fp32",
+        "passed": 10,
+        "total": 10,
+        "worst_fp64_err": 4.437810130486497e-08,
+        "worst_torch_fp64_err": 4.437810130486497e-08,
+        "max_allowed_bound": 1.1000000000000001e-05
+      },
+      {
+        "op_name": "softmax",
+        "impl_name": "softmax_cuda_cal",
+        "dtype": "bf16",
+        "passed": 10,
+        "total": 10,
+        "worst_fp64_err": 0.0017544078364248872,
+        "worst_torch_fp64_err": 0.0017544078364248872,
+        "max_allowed_bound": 0.03
+      },
+      {
+        "op_name": "softmax",
+        "impl_name": "softmax_cuda_cal",
+        "dtype": "fp16",
+        "passed": 10,
+        "total": 10,
+        "worst_fp64_err": 0.0002213907779210489,
+        "worst_torch_fp64_err": 0.0002213907779210489,
+        "max_allowed_bound": 0.011
+      },
+      {
+        "op_name": "softmax",
+        "impl_name": "softmax_cuda_cal",
+        "dtype": "fp32",
+        "passed": 10,
+        "total": 10,
+        "worst_fp64_err": 4.437810130486497e-08,
+        "worst_torch_fp64_err": 4.437810130486497e-08,
+        "max_allowed_bound": 1.1000000000000001e-05
+      },
+      {
+        "op_name": "softmax",
+        "impl_name": "softmax_eager",
+        "dtype": "bf16",
+        "passed": 10,
+        "total": 10,
+        "worst_fp64_err": 0.0017544078364248872,
+        "worst_torch_fp64_err": 0.0017544078364248872,
+        "max_allowed_bound": 0.03
+      },
+      {
+        "op_name": "softmax",
+        "impl_name": "softmax_eager",
+        "dtype": "fp16",
+        "passed": 10,
+        "total": 10,
+        "worst_fp64_err": 0.0002213907779210489,
+        "worst_torch_fp64_err": 0.0002213907779210489,
+        "max_allowed_bound": 0.011
+      },
+      {
+        "op_name": "softmax",
+        "impl_name": "softmax_eager",
+        "dtype": "fp32",
+        "passed": 10,
+        "total": 10,
+        "worst_fp64_err": 4.437810130486497e-08,
+        "worst_torch_fp64_err": 4.437810130486497e-08,
+        "max_allowed_bound": 1.1000000000000001e-05
+      },
+      {
+        "op_name": "softmax",
+        "impl_name": "softmax_triton",
+        "dtype": "bf16",
+        "passed": 10,
+        "total": 10,
+        "worst_fp64_err": 0.0017544078364248872,
+        "worst_torch_fp64_err": 0.0017544078364248872,
+        "max_allowed_bound": 0.03
+      },
+      {
+        "op_name": "softmax",
+        "impl_name": "softmax_triton",
+        "dtype": "fp16",
+        "passed": 10,
+        "total": 10,
+        "worst_fp64_err": 0.0002213907779210489,
+        "worst_torch_fp64_err": 0.0002213907779210489,
+        "max_allowed_bound": 0.011
+      },
+      {
+        "op_name": "softmax",
+        "impl_name": "softmax_triton",
+        "dtype": "fp32",
+        "passed": 10,
+        "total": 10,
+        "worst_fp64_err": 4.0113236510208594e-08,
+        "worst_torch_fp64_err": 4.437810130486497e-08,
+        "max_allowed_bound": 1.1000000000000001e-05
+      }
+    ]
+  }
+}
